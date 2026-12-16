@@ -1,0 +1,17 @@
+[Unit]
+Description=ReachyStudio CosyVoice GPU synthesis (on demand)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/docker start cv-build
+ExecStart=/usr/bin/docker exec --workdir /tts cv-build /venv/bin/uvicorn cosyvoice_service:app --host 0.0.0.0 --port 8020
+ExecStop=/usr/bin/docker stop --timeout 10 cv-build
+SuccessExitStatus=137
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=120
+TimeoutStopSec=40
+
+# Intentionally no [Install]: the console starts at login/boot, this GPU
+# service starts only when the operator asks for it.

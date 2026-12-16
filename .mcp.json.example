@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "reachy": {
+      "command": "/path/to/ReachyStudio/.venv/bin/reachystudio",
+      "args": [
+        "serve",
+        "--db",
+        "/path/to/ReachyStudio/reachy-claw.db"
+      ],
+      "env": {
+        "NO_PROXY": "localhost,127.0.0.1,::1,.local,ROBOT_ADDRESS",
+        "no_proxy": "localhost,127.0.0.1,::1,.local,ROBOT_ADDRESS"
+      },
+      "cwd": "/path/to/ReachyStudio"
+    }
+  }
+}

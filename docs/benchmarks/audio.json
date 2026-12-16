@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "audio",
+    "model": null,
+    "prompt": "你叫什么名字？",
+    "seconds": 1.16,
+    "first_ms": 1068.7,
+    "synth_ms": 1070.0,
+    "asr_ms": 1507.0,
+    "transcript": "你叫什么名字？",
+    "exact": true
+  },
+  {
+    "kind": "audio",
+    "model": null,
+    "prompt": "用一句话介绍至顶人工智能实验室。",
+    "seconds": 3.8,
+    "first_ms": 1213.9,
+    "synth_ms": 3158.7,
+    "asr_ms": 194.7,
+    "transcript": "用一句话介绍置顶人工智能实验室。",
+    "exact": false
+  },
+  {
+    "kind": "audio",
+    "model": null,
+    "prompt": "请记住，我喜欢的颜色是蓝色。",
+    "seconds": 3.32,
+    "first_ms": 1242.8,
+    "synth_ms": 2341.0,
+    "asr_ms": 163.3,
+    "transcript": "请记住，我喜欢的颜色是蓝色。",
+    "exact": true
+  },
+  {
+    "kind": "audio",
+    "model": null,
+    "prompt": "我刚才说我喜欢什么颜色？",
+    "seconds": 2.32,
+    "first_ms": 1239.1,
+    "synth_ms": 2004.6,
+    "asr_ms": 135.6,
+    "transcript": "我刚才说我喜欢什么颜色？",
+    "exact": true
+  },
+  {
+    "kind": "audio",
+    "model": null,
+    "prompt": "请开心地点点头，和我打个招呼。",
+    "seconds": 2.88,
+    "first_ms": 1248.9,
+    "synth_ms": 2142.6,
+    "asr_ms": 148.8,
+    "transcript": "请开心的点点头和我打个招呼。",
+    "exact": false
+  },
+  {
+    "kind": "audio",
+    "model": null,
+    "prompt": "给我讲一个五十字的小狐狸故事。",
+    "seconds": 3.04,
+    "first_ms": 1203.8,
+    "synth_ms": 2191.8,
+    "asr_ms": 152.5,
+    "transcript": "给我讲一个五十字的小狐狸故事。",
+    "exact": true
+  }
+]

@@ -1,0 +1,507 @@
+[
+  {
+    "path": "src/reachy_claw/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/agent/__init__.py",
+    "sha256": "08f98593ce64f05df69f3b4231594cdbf8eb1c811f272163c0c1879cb158630f",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/agent/actions.py",
+    "sha256": "e25f12a9ca423afbf4c9bfbc484a37efff1729d4571712611c979a89b081cffe",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/agent/barge_in.py",
+    "sha256": "916a9b3a7c07e15dae343f0145418e5c072b4f850c8bc07e112858a7fff728b8",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/agent/base.py",
+    "sha256": "1141f21fe1dd855892d61826409f831088403e3e0c6a16c4bee52a5a36629589",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/agent/direct.py",
+    "sha256": "654b93415259629a92034e1f8120e1c640f4df20b822abc94df3dca485207266",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/agent/fake.py",
+    "sha256": "a9e862cae0cbc43fef26e76785b9a676847e9a39e748b22fdcb2f6ef32b6c915",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/agent/fallback.py",
+    "sha256": "dd9b41c56bae2ce9c525e0923984e36e67af15f1b48faacc284d017a91d5c137",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/agent/loop.py",
+    "sha256": "d669eebeb7f2d3c9d4e5c020134da375414e25c4f3955eaeda3755f9c51a0a67",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/agent/session.py",
+    "sha256": "dab960e6b4ad7bca92ace8d93d40afd72bb6fe00e2e188c60210b4a9449f947e",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/agent/streaming.py",
+    "sha256": "13b92136d92f82eb8a7e098acb5645c87018738f97fdd7bbbd66ef665c47e8bb",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/base.py",
+    "sha256": "4cbda66e3441458aef8d587c0dedbbdd72098d125c94455dd58a2820dfc3e06e",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/doubao.py",
+    "sha256": "4a76d35cfb8288fd0b6580153805fff73c40b31b57efd2e8aa45095871467986",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/fake.py",
+    "sha256": "369a66fc13f17cf44e8ab6c981b86861c0c73cce03c9d5890fd084aae16cb6bc",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/fallback.py",
+    "sha256": "6f565ab6e572568451cd425c1d002ec91cfa49b4e066f2a7613676bedcd94d5f",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/sherpa.py",
+    "sha256": "3deb1b675f2d13270a858d6c5664cafc12bab2cc7c9288aabe4bc3526de3598e",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/whisper_faster.py",
+    "sha256": "76c4a4e5c88dff380d39cdb3d62339ecdceb1965cf1d3834be5d06c00137d1cb",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/asr/whisper_mlx.py",
+    "sha256": "e2977d2332ba3a09c4f386ff976c2ccdf7c4faa50ea96b608ab9ba680e0c1ae4",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/emotion.py",
+    "sha256": "eb7112beaedee73f5a5b2dd7aa49f269785e73adaa6eecb5bf2e54ebef0d8074",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/listen.py",
+    "sha256": "a8765bc4cbeaadc7c7574519a256b7fec6208fcc755a483855ff99cf0c363e8f",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/music.py",
+    "sha256": "bb779815759c299b771a8df752bc3203a98e8aa89246b7cb8b20debb0eed6161",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/sink.py",
+    "sha256": "af99ef09883bed06efc72522229044b5718443300e4f247e3622cba7d4d74f62",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/source.py",
+    "sha256": "fcd2c7da001671a9f970ee96e59549907e344513b464d243a9e34861f105f6f1",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/speech.py",
+    "sha256": "7d891ab7d4d37c8988583ee9b2859eb5b9b1c39c2582176a6e92ac25ec822271",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/base.py",
+    "sha256": "296266891f32c987f4f6f8ff9f0f0652e7ed06131013d80451f75bbe9ade1edc",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/cosyvoice.py",
+    "sha256": "f56a875de327cf83200908a6aef27345292ff6cb86642d8e47d5afcad1c59b88",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/doubao.py",
+    "sha256": "a763c96d97adc0393ab1eb9dba1dab6f966f0fc9f2664a2fea7a7f21211c4281",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/doubao_ws.py",
+    "sha256": "64e3711da46f3049b13a2602025e3fa484e1e06a185666ea943fc6352246e2a9",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/fake.py",
+    "sha256": "89cb9a94ea77f4a4da267ad6b05edeee2a3740daec9528bb09689f6865718929",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/fallback.py",
+    "sha256": "964314082fae523f75dc913a81c0b45053e65087dbd392a6466e519d9f433643",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/framing.py",
+    "sha256": "22425b06fe80ec95384024a9bd7cfca20be5214ab6528ee2536c49498a7f7099",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/piper.py",
+    "sha256": "cef64af810b217114ab82a6c7b11baa2ca3f48435c8bdb5ee6955942907668fe",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/tts/system.py",
+    "sha256": "fa3f0a5fa68d881a223a9b167bec47cf87da4786d014b237762a3860a01d8fc9",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/audio/vad.py",
+    "sha256": "ec2434026b6e87a15fa8714a2331ebff4b98012534c641b7e2772c37da342fa3",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/backend/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/backend/base.py",
+    "sha256": "58dba6acc78cbcd9692a906fec6fd427d2efdf613682f1e6bd6e825eb747340d",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/backend/fake.py",
+    "sha256": "c3a42342733453fe4f70c0591e20cb50e719ee83e9fdda764b2855f0a21501ab",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/backend/reachy.py",
+    "sha256": "1c082ead042fc217ea308af4a4a65c10a1344485aaf50802aa8b46aca7cafedb",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/cli/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/cli/main.py",
+    "sha256": "9af71209c904022b14c94342b753c533105b90ebdfd58d9fdd7338eaa717837e",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/core/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/config.py",
+    "sha256": "972347138bfdf610215bfd438a8820dca32e40a12838b6c5c0a22f80e9a95c40",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/core/connection.py",
+    "sha256": "e4112d5febf77b0078b43608268b18e2d2b873ce81eda42c24fdb28359ec5ab7",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/controller.py",
+    "sha256": "1d60f560d90583a173397a0c726575492876793e0de385b2895673b26ef5974b",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/core/discover.py",
+    "sha256": "e88b14c50c267848653228cee57382b14a56ba16d54ea45fe05a74b140f416e6",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/errors.py",
+    "sha256": "280480706f558b1a8fde407b651d3cb69dfb2697e046beb5742232c6e086ec1d",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/gstreamer.py",
+    "sha256": "74b8476fc7abfe3ad2c717699d29c6edc149c5ffabb3132111d5f5dc86e4391a",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/lock.py",
+    "sha256": "7fea774ceceee5a03304c6f214ba93266ef76f12a39b6f4e33d94e9a97af57ae",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/media_path.py",
+    "sha256": "a842463afd02f3b90842057c04a5d358535b9f57467413836fadff41718343fb",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/core/microphone.py",
+    "sha256": "d2c27b52671ce2224677b26f2f9e2a68c2ebd826d226e46efad80594dd8cdf41",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/netcheck.py",
+    "sha256": "8a0e66c10e875743e496486957a4766c1fbfd0595dd16d057c83e37bbc63e07d",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/preflight.py",
+    "sha256": "f5289d2c49b3ead377091a8c4df43186af084004fa89e761a15d4519173fb3f7",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/core/proxy.py",
+    "sha256": "15ff5c310961850f6bb74cd981e9847e5af88e449e4ddfc517829a8d7a332de5",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/core/repair.py",
+    "sha256": "0610c500e155883b223e37c5495f197793118d2acdf05eb6d27f6be3e4b811e3",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/mcp/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/mcp/resources.py",
+    "sha256": "830be04bd36eeebe92e225b82e63a8aa8e9278b6c7cbe875d151b99928b6c947",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/mcp/server.py",
+    "sha256": "389608aaf7b49286635c8de694b66a1a9ba31d0a794b7e693d91d7cd3b2972c2",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/mcp/tools.py",
+    "sha256": "73fb92ab323fe69551ffb02a3ac0ffa37f556fbe67f94179790c4122fc047c92",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/model/__init__.py",
+    "sha256": "278ed9bbcac5e42784041fc665f8fd79fac6ad1f6cf01411df55cabf53c1164d",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/model/base.py",
+    "sha256": "4dd5a9fa0910b09398e73b20c819b18ed70b572a01508b8742760fc3ddea91e3",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/model/doubao.py",
+    "sha256": "48cdd95b28c33e31b006a22a2daa369862c2f05050e3d4f7dbd3ce345c59fb57",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/model/fake.py",
+    "sha256": "05b716b483eec4631af366a5df884396cf4b17eb0ed212a5051f2cb561035b38",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/model/ollama.py",
+    "sha256": "f11b6c0ffe18645725818a37ccec5ed39b0112ad3868e57897ef43a3e4b21f29",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/motion/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/motion/arbiter.py",
+    "sha256": "a48da3df6897f03fede613daf10454f6b2c1ffae237bfbd277890acd12381cad",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/motion/engine.py",
+    "sha256": "3c3535213b4fd128e441226b853e9223bfcac9355918e77ade0990dbac58a41e",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/motion/presets.py",
+    "sha256": "9ebab19af858bf707128ccc082151536c0231daf41260e3880e5221dc5c9328a",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/obs/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/obs/trace.py",
+    "sha256": "59e446afc9a22ab0ffd813f5d5d67439191e32d38c42db17574995c3c12a7033",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/state/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/state/manager.py",
+    "sha256": "ae3f6dc9857f5cc6f00f996074d1028c69633b3ec4e871c7a07dc4000d17dbe5",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/store/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/store/db.py",
+    "sha256": "33c6d5a548d11d27a44c5d157b9de8f4544c93bf9c1126ed22ad237682173260",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/store/music.py",
+    "sha256": "3da323ef8c9e8c946fa38c86af035c81ddb604664944554fa4524cc15b50fefc",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/store/private.py",
+    "sha256": "48482aabd6e52c01b2285221acf0f57ce2d51d086729c5cf82ca1c101dfe35d4",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/store/runs.py",
+    "sha256": "d094a07e45fa51eec9cb2116fed235b04e78ab93a4175320cb564a441cc3a24a",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/store/settings.py",
+    "sha256": "e5e5622061816fb3c34e4c56f8c2a2a6bc6c193dd1692ce8326360df0b9ba886",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/store/voices.py",
+    "sha256": "21ee69f0236374cd9414d8041bc147be642f8ef99e8ae205bf3604c5e8a26c84",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/tools/__init__.py",
+    "sha256": "27d9c10ec5e0427e13872c066924b22bd01353abc281e62a4fed980946f06421",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/tools/registry.py",
+    "sha256": "446e8900d9c04df4dc362fe6dd637edc5b85a6640983cc24ceac860660434c8f",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/vision/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/vision/camera.py",
+    "sha256": "3fba4c85a28f3da6143e1b21bcf07f260d7d29924a1a17ea75c1cf2261a642bf",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/base.py",
+    "sha256": "e9623b431b84173cff9005f0c9be8d24107bc7a812fd412b74f7c75aa18584ea",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/listener.py",
+    "sha256": "098e4ea4528ea2578abcb546d2f2ad73c5bcf4f14152f90e2e57685932f47341",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/wake/models/kws-zh-en-3M/README.md",
+    "sha256": "7bd7100e950cdec0965b4a87ca2a46d86067bc85dffc3fdc14a26417ef397e3e",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/models/kws-zh-en-3M/decoder.onnx",
+    "sha256": "63a22dd60f40fff082ac3e09afa507f6787da36df76ded2fbe145fa233e22c21",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/models/kws-zh-en-3M/encoder.int8.onnx",
+    "sha256": "2ca84d6bfe73e1ea3c9c49f600f7cad1c9ddd423c53c906b8bfe802444dd78d5",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/models/kws-zh-en-3M/joiner.int8.onnx",
+    "sha256": "190d4067b4cc20b72a42a1916e69d92052000fb7051a427ebb1bc72a69207dc1",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/models/kws-zh-en-3M/tokens.txt",
+    "sha256": "2d3f32311f9b692b964da3c90e830258d3e78e013cb0c992dbfb15cd5a1a71b0",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/openwakeword_engine.py",
+    "sha256": "6a4658649f7db454ab6451a73880cc110f19fa5fcf3d7ecdbb8dafeb28857c31",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/wake/service.py",
+    "sha256": "2cbb996d5586dd61e04ebb7bd13f892e3e7c1b4fc8c09aedc8e7da054fe5da79",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/wake/sherpa_engine.py",
+    "sha256": "f529663422b6869833fe5ddbbe1379bdd2e0ae0fc01f305cb8cfb3ffa6819fd9",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/web/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "identical_to_live_checkout": true
+  },
+  {
+    "path": "src/reachy_claw/web/app.py",
+    "sha256": "97815aee5c95a3d212ae5dcf44561bca882959c14526de86b535efea08673719",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/web/local_services.py",
+    "sha256": "90941cdda4ad463bd60d949a934f9e44b928c2ceef7a98c2f02ed2618b66a01c",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/web/schema.py",
+    "sha256": "937fac6ac684e09215b1696c40afaadb3d284a21311e05e4e3b7c3a10b4a105f",
+    "identical_to_live_checkout": false
+  },
+  {
+    "path": "src/reachy_claw/web/static/index.html",
+    "sha256": "5cbbb14971d0a2f0082a73ec4f6d372d092e667fd7e94e60d9e141de1e64d5b2",
+    "identical_to_live_checkout": false
+  }
+]

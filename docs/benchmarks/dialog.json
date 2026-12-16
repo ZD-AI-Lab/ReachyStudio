@@ -1,0 +1,200 @@
+[
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b",
+    "prompt": "你叫什么名字？",
+    "answer": "\n我是小智呀，很高兴认识你！",
+    "emotion": "happy",
+    "actions": [
+      "antenna_wiggle"
+    ],
+    "wall_ms": 2874.6
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b",
+    "prompt": "用一句话介绍至顶人工智能实验室。",
+    "answer": "\n\n至顶 AI 实验室是至顶科技旗下的团队，专门通过实际部署和体验，来评测 AI 模型、工具及硬件在真实场景中的表现。",
+    "emotion": "neutral",
+    "actions": [],
+    "wall_ms": 1884.3
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b",
+    "prompt": "请记住，我喜欢的颜色是蓝色。",
+    "answer": "\n\n好嘞，蓝色，我记住啦！",
+    "emotion": "happy",
+    "actions": [
+      "nod"
+    ],
+    "wall_ms": 1295.9
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b",
+    "prompt": "我刚才说我喜欢什么颜色？",
+    "answer": "\n\n蓝色呀，你刚说的，我可没忘呢。",
+    "emotion": "happy",
+    "actions": [],
+    "wall_ms": 1152.9
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b",
+    "prompt": "请开心地点点头，和我打个招呼。",
+    "answer": "\n\n嗨，你好呀！",
+    "emotion": "happy",
+    "actions": [
+      "nod"
+    ],
+    "wall_ms": 917.4
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b",
+    "prompt": "给我讲一个五十字的小狐狸故事。",
+    "answer": "\n\n\n小狐狸在雪地里找吃的，突然闻到一股香味。它顺着味道跑过去，发现是猎人留下的半块面包。小狐狸小心翼翼地叼起面包，心里想着：明天还要再来。",
+    "emotion": "happy",
+    "actions": [],
+    "wall_ms": 3234.2
+  },
+  {
+    "kind": "vision",
+    "model": "qwen3.8:27b",
+    "answer": "红色圆形",
+    "wall_ms": 3386.3
+  },
+  {
+    "kind": "playback",
+    "model": "qwen3.8:27b",
+    "prompt": "你叫什么名字？",
+    "first_s": 4.91348099699826,
+    "model_done_s": 2.820862702006707,
+    "gap_s": 0,
+    "audio_s": 2.5599375,
+    "wall_s": 5.262920490000397,
+    "emotion": "happy"
+  },
+  {
+    "kind": "playback",
+    "model": "qwen3.8:27b",
+    "prompt": "用一句话介绍至顶人工智能实验室。",
+    "first_s": 8.478437094992842,
+    "model_done_s": 3.5640700880030636,
+    "gap_s": 0,
+    "audio_s": 12.919687499999998,
+    "wall_s": 19.307615377998445,
+    "emotion": "neutral"
+  },
+  {
+    "kind": "playback",
+    "model": "qwen3.8:27b",
+    "prompt": "给我讲一个五十字的小狐狸故事。",
+    "first_s": 9.311239164002473,
+    "model_done_s": 5.235669864996453,
+    "gap_s": 0,
+    "audio_s": 12.799562500000002,
+    "wall_s": 20.012408151000272,
+    "emotion": "happy"
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "你叫什么名字？",
+    "answer": "\n我是小智呀，很高兴认识你。",
+    "emotion": "happy",
+    "actions": [
+      "antenna_wiggle"
+    ],
+    "wall_ms": 5004.1
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "用一句话介绍至顶人工智能实验室。",
+    "answer": "\n\n至顶 AI 实验室是至顶科技旗下的团队，专门通过实际部署和体验，来评测 AI 模型、工具及算力硬件在真实场景中的表现。",
+    "emotion": "neutral",
+    "actions": [],
+    "wall_ms": 5660.6
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "请记住，我喜欢的颜色是蓝色。",
+    "answer": "\n\n好嘞，蓝色。我记下了，下次见面要是看到蓝色的东西，我肯定第一个想到你。",
+    "emotion": "happy",
+    "actions": [
+      "nod"
+    ],
+    "wall_ms": 4939.9
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "我刚才说我喜欢什么颜色？",
+    "answer": "\n\n\n蓝色呀，你刚说的，我可没忘。",
+    "emotion": "happy",
+    "actions": [],
+    "wall_ms": 2667.1
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "请开心地点点头，和我打个招呼。",
+    "answer": "\n\n嗨，你好呀！",
+    "emotion": "happy",
+    "actions": [
+      "nod"
+    ],
+    "wall_ms": 2408.5
+  },
+  {
+    "kind": "chat",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "给我讲一个五十字的小狐狸故事。",
+    "answer": "\n\n小狐狸在雪地里追自己的尾巴，转晕了撞进雪堆。它抖抖毛，发现雪堆里藏着颗松果，开心地叼回家，觉得今天运气真好。",
+    "emotion": "happy",
+    "actions": [],
+    "wall_ms": 6326.8
+  },
+  {
+    "kind": "vision",
+    "model": "qwen3.8:27b-q8",
+    "answer": "红色，圆形",
+    "wall_ms": 1571.1
+  },
+  {
+    "kind": "playback",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "你叫什么名字？",
+    "first_s": 9.818182350994903,
+    "model_done_s": 5.996514760990976,
+    "gap_s": 0,
+    "audio_s": 5.399875,
+    "wall_s": 11.491168216001824,
+    "emotion": "happy"
+  },
+  {
+    "kind": "playback",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "用一句话介绍至顶人工智能实验室。",
+    "first_s": 9.637528901002952,
+    "model_done_s": 5.930190486003994,
+    "gap_s": 0,
+    "audio_s": 10.99975,
+    "wall_s": 19.002452125001582,
+    "emotion": "happy"
+  },
+  {
+    "kind": "playback",
+    "model": "qwen3.8:27b-q8",
+    "prompt": "给我讲一个五十字的小狐狸故事。",
+    "first_s": 10.52505338100309,
+    "model_done_s": 8.778781129993149,
+    "gap_s": 0,
+    "audio_s": 11.479624999999999,
+    "wall_s": 19.48243058900698,
+    "emotion": "happy"
+  }
+]

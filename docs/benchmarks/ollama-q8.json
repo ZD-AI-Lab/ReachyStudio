@@ -1,0 +1,183 @@
+{
+  "model": "qwen3.8:27b-q8",
+  "quantization": "Q8_0",
+  "version": "0.33.0",
+  "prompts": [
+    "用一句话说说为什么会下雨。",
+    "请用两句话介绍桌面机器人。",
+    "讲一个三十字的森林故事。",
+    "用一句话介绍太阳系。",
+    "用两句话解释什么是人工智能。"
+  ],
+  "samples": [
+    {
+      "prompt_index": 0,
+      "first_content_ms": 354.7,
+      "tokens": 29,
+      "tokens_s": 8.27,
+      "wall_ms": 3861.5,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 1,
+      "first_content_ms": 350.8,
+      "tokens": 49,
+      "tokens_s": 8.16,
+      "wall_ms": 6356.1,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 2,
+      "first_content_ms": 350.0,
+      "tokens": 23,
+      "tokens_s": 8.33,
+      "wall_ms": 3111.9,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 3,
+      "first_content_ms": 352.9,
+      "tokens": 30,
+      "tokens_s": 8.26,
+      "wall_ms": 3985.3,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 4,
+      "first_content_ms": 353.9,
+      "tokens": 48,
+      "tokens_s": 8.15,
+      "wall_ms": 6243.7,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 0,
+      "first_content_ms": 240.4,
+      "tokens": 29,
+      "tokens_s": 8.3,
+      "wall_ms": 3734.5,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 1,
+      "first_content_ms": 272.6,
+      "tokens": 49,
+      "tokens_s": 8.16,
+      "wall_ms": 6279.4,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 2,
+      "first_content_ms": 271.0,
+      "tokens": 23,
+      "tokens_s": 8.35,
+      "wall_ms": 3026.0,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 3,
+      "first_content_ms": 275.1,
+      "tokens": 30,
+      "tokens_s": 8.26,
+      "wall_ms": 3906.9,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 4,
+      "first_content_ms": 273.6,
+      "tokens": 48,
+      "tokens_s": 8.17,
+      "wall_ms": 6150.8,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 0,
+      "first_content_ms": 276.9,
+      "tokens": 29,
+      "tokens_s": 8.27,
+      "wall_ms": 3781.8,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 1,
+      "first_content_ms": 274.1,
+      "tokens": 49,
+      "tokens_s": 8.15,
+      "wall_ms": 6283.1,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 2,
+      "first_content_ms": 277.5,
+      "tokens": 23,
+      "tokens_s": 8.33,
+      "wall_ms": 3036.9,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 3,
+      "first_content_ms": 276.4,
+      "tokens": 30,
+      "tokens_s": 8.26,
+      "wall_ms": 3908.4,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 4,
+      "first_content_ms": 277.1,
+      "tokens": 48,
+      "tokens_s": 8.16,
+      "wall_ms": 6160.1,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 0,
+      "first_content_ms": 276.2,
+      "tokens": 29,
+      "tokens_s": 8.25,
+      "wall_ms": 3790.5,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 1,
+      "first_content_ms": 274.8,
+      "tokens": 49,
+      "tokens_s": 8.14,
+      "wall_ms": 6297.5,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 2,
+      "first_content_ms": 277.1,
+      "tokens": 23,
+      "tokens_s": 8.32,
+      "wall_ms": 3040.2,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 3,
+      "first_content_ms": 274.6,
+      "tokens": 30,
+      "tokens_s": 8.25,
+      "wall_ms": 3911.0,
+      "stop": "stop"
+    },
+    {
+      "prompt_index": 4,
+      "first_content_ms": 288.6,
+      "tokens": 48,
+      "tokens_s": 8.14,
+      "wall_ms": 6177.8,
+      "stop": "stop"
+    }
+  ],
+  "load_s": 7.073,
+  "ollama_size_vram_bytes": 28460491734,
+  "warmup": {
+    "first_content_ms": 3318.7,
+    "tokens": 3,
+    "tokens_s": 11.43,
+    "wall_ms": 3591.7,
+    "stop": "stop"
+  }
+}

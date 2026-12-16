@@ -1,0 +1,17 @@
+[
+  {
+    "reserve_s": 4.0,
+    "with_ollama": false,
+    "actual_reply": true,
+    "model_done_s": 7.2909,
+    "production_brain": true,
+    "voice": "robot",
+    "emotion": "happy",
+    "farewell": false,
+    "first_s": 9.4052,
+    "audio_s": 14.8395,
+    "wall_s": 22.0692,
+    "gap_s": 0,
+    "gaps": []
+  }
+]

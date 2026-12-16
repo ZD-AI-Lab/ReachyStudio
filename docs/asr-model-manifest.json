@@ -1,0 +1,27 @@
+[
+  {
+    "path": "streaming-paraformer/encoder.int8.onnx",
+    "sha256": "81a70226a8934e6ed92aa1d4fc486b428b5398e2f2619ed4897b7294cab90e9a",
+    "bytes": 165462184
+  },
+  {
+    "path": "streaming-paraformer/decoder.int8.onnx",
+    "sha256": "f3cca9f77bb9d93c8fcbfb63ae617b6b1ee96818df3aa3b151c40658fe38594f",
+    "bytes": 71664561
+  },
+  {
+    "path": "streaming-paraformer/tokens.txt",
+    "sha256": "59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6",
+    "bytes": 75756
+  },
+  {
+    "path": "sensevoice-2025/model.int8.onnx",
+    "sha256": "12ca1a2ae7ecf3e0019ef2822307ee0b5cadc9196569e379b4c4026f8205276d",
+    "bytes": 237115547
+  },
+  {
+    "path": "sensevoice-2025/tokens.txt",
+    "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+    "bytes": 315894
+  }
+]

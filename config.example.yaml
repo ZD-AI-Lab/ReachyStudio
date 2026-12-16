@@ -1,0 +1,15 @@
+# CLI --config is supported by doctor/demo/listen, not by the web console.
+# For web/serve use scripts/init_config.py, then the console's configuration page.
+robot:
+  host: reachy-mini.local  # replace with the daemon's LAN IP if mDNS is unavailable
+  port: 8000
+audio:
+  asr_provider: fake
+  tts_provider: fake
+  asr_fallback: ''
+  tts_fallback: ''
+agent:
+  brain: fake
+  keep_transcripts: false
+wake:
+  enabled: false

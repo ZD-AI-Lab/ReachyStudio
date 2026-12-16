@@ -1,0 +1,5 @@
+# No local files are copied by the service Dockerfile.
+# Keep keys, runtime databases, audio and virtualenv out of the build context.
+*
+!deploy/
+!deploy/cosyvoice.Dockerfile

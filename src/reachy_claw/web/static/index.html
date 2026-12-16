@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReachyStudio</title>
+<style>
+  :root{
+    --bg:#0d1017; --panel:#151922; --panel2:#1b2029; --line:#262c38;
+    --text:#e8eaf0; --dim:#8992a4; --faint:#5b6376;
+    --accent:#6c7cff; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --test:#2ea043;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+  .app{display:flex;min-height:100vh}
+
+  aside{width:210px;flex:none;background:var(--panel);border-right:1px solid var(--line);
+        display:flex;flex-direction:column;padding:20px 0}
+  .brand{padding:0 20px 22px}
+  .brand h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.5px}
+  .brand .en{font-size:10px;color:var(--faint);letter-spacing:1.6px;margin-top:3px}
+  nav a{display:flex;align-items:center;gap:10px;padding:9px 20px;color:var(--dim);
+        text-decoration:none;font-size:13px;cursor:pointer;border-left:2px solid transparent}
+  nav a:hover{color:var(--text)}
+  nav a.on{color:#fff;background:var(--panel2);border-left-color:var(--accent)}
+  .health{margin-top:auto;padding:16px 20px 0;border-top:1px solid var(--line);
+          display:flex;flex-direction:column;gap:7px}
+  .h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)}
+
+  main{flex:1;padding:26px 30px 70px;max-width:940px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+        padding:20px 22px;margin-bottom:16px}
+  .card h2{font-size:15px;margin:0;font-weight:600}
+  .card .sub{color:var(--dim);font-size:12px;margin-top:2px}
+  .card .note{color:var(--dim);font-size:12px;margin:12px 0 0;padding:9px 12px;
+              background:var(--panel2);border-radius:6px;border-left:2px solid var(--accent)}
+  .f{margin-top:16px}
+  .f label{display:block;font-size:12.5px;margin-bottom:5px}
+  .f .hint{color:var(--faint);font-size:11.5px;margin-left:6px}
+  .f .wrap{display:flex;gap:8px;align-items:center}
+  input,select{flex:1;width:100%;background:var(--bg);color:var(--text);
+        border:1px solid var(--line);border-radius:7px;padding:8px 11px;font:13px inherit}
+  input[data-kind=secret],input[data-kind=number]{font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .src{font-size:10.5px;padding:2px 7px;border-radius:9px;border:1px solid var(--line);
+       color:var(--faint);white-space:nowrap;flex:none}
+  .src.database{color:var(--accent);border-color:#39408f}
+  .src.environment{color:var(--warn);border-color:#5c4a1e}
+  .actions{display:flex;gap:9px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  button{border:0;border-radius:7px;padding:8px 15px;font:13px inherit;font-weight:500;
+         cursor:pointer;background:var(--accent);color:#fff}
+  button.test{background:var(--test)} button.ghost{background:transparent;color:var(--text);
+         border:1px solid var(--line)}
+  button:disabled{opacity:.45;cursor:default}
+  .msg{margin-top:12px;padding:9px 12px;border-radius:6px;font-size:12.5px;
+       border:1px solid var(--line);white-space:pre-wrap;display:none}
+  .msg.show{display:block}
+  .msg.ok{border-color:#1f6f2f;color:var(--ok)} .msg.bad{border-color:#6e2b28;color:var(--bad)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+  .stat .k{color:var(--dim);font-size:11.5px}
+  .stat .v{font-size:16px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .service-row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+               padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .service-row:first-child{border-top:0}
+  .service-row .detail{color:var(--dim);font-size:12px;margin-top:3px}
+  .bar{display:flex;justify-content:space-between;align-items:center;
+       position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);
+       padding:18px 0 0;margin-top:4px}
+  .path{color:var(--faint);font-size:11.5px;font-family:ui-monospace,Menlo,monospace}
+  /* Big targets: this gets used one-handed on a phone, standing next to the
+     robot, while talking to someone. */
+  .pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+       gap:10px;margin-top:14px}
+  .pad button{padding:15px 10px;font-size:14px;background:var(--panel2);
+              color:var(--text);border:1px solid var(--line)}
+  .pad button:hover{border-color:var(--accent)}
+  .pad button:active{background:var(--accent)}
+  textarea{width:100%;margin-top:14px;background:var(--bg);color:var(--text);
+           border:1px solid var(--line);border-radius:7px;padding:10px 11px;
+           font:14px inherit;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  #shot{width:100%;border-radius:8px;margin-top:14px;border:1px solid var(--line)}
+  @media (max-width:720px){
+    .app{flex-direction:column} aside{width:auto;padding:14px 0}
+    nav{display:flex;gap:4px;padding:0 14px} nav a{border-left:0;border-radius:6px;padding:9px 12px}
+    .health{margin-top:14px} main{padding:16px 14px 60px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><h1>ReachyStudio</h1><div class="en">REACHY MINI CONSOLE</div></div>
+    <nav>
+      <a class="on" onclick="show('status',this)">机器人状态</a>
+      <a onclick="show('demo',this)">快速演示</a>
+      <a onclick="show('talk',this)">对话</a>
+      <a onclick="show('music',this)">歌曲</a>
+      <a onclick="show('voices',this)">音色</a>
+      <a onclick="show('config',this)">基础设置</a>
+    </nav>
+    <div class="health">
+      <div class="h"><span class="dot" id="hConn"></span>机器人连接</div>
+      <div class="h"><span class="dot" id="hMove"></span>电机</div>
+      <div class="h"><span class="dot" id="hCam"></span>摄像头</div>
+      <div class="h"><span class="dot" id="hOllama"></span>Ollama 模型</div>
+      <div class="h"><span class="dot" id="hCosy"></span>CosyVoice</div>
+      <div class="path" style="margin-top:10px" id="dbpath"></div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="status">
+      <div class="card">
+        <h2>机器人状态</h2>
+        <div class="sub">每 5 秒自动刷新。「已连接」不等于「好用」——链路每隔几分钟掉一次的话，
+          两次之间每个请求都正常，而推过去的音频会丢在路上，看起来就是「报告成功但机器人没反应」。
+          所以下面把往返时延和掉线次数也列出来。</div>
+        <div class="grid" id="stats" style="margin-top:16px"></div>
+        <div class="actions">
+          <button class="test" onclick="doRepair()" id="btnRepair">🔧 自检并修复</button>
+          <button class="ghost" onclick="doReconnect()" id="btnReconn">↻ 重新连接</button>
+          <button class="ghost" onclick="doRestore()" id="btnRestore">重启相机与音频</button>
+          <button class="ghost" onclick="doFind()" id="btnFind">🔍 找机器人</button>
+          <button class="ghost" onclick="doStopAll()" id="btnStopAll">✋ 全部停止</button>
+          <button class="ghost" onclick="doNetcheck()" id="btnNet">🌐 网络自检</button>
+          <button class="ghost" onclick="doPowerOff()" id="btnPower"
+                  style="margin-left:auto">⏻ 关机</button>
+          <span class="note" id="connInfo"></span>
+        </div>
+        <div id="netReport" hidden style="margin-top:14px;padding:12px;
+             border:1px solid #222;border-radius:8px;background:#101010"></div>
+        <div class="msg" id="connMsg"></div>
+        <div id="repairReport"></div>
+        <div id="volBox" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+          <div class="sub" style="margin-bottom:10px">机器人音量。这是机器人自己的混音器，
+            断电重启也会保留，所以这里读的是硬件的真实值，不是我们存的副本。</div>
+          <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+            <label style="display:flex;align-items:center;gap:10px">
+              <span style="min-width:56px">🔊 扬声器</span>
+              <input type="range" min="0" max="100" step="1" id="volSpk"
+                     oninput="$('volSpkV').textContent=this.value"
+                     onchange="setVolume('speaker', this.value)" style="width:180px">
+              <b id="volSpkV" style="min-width:34px;text-align:right">—</b>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px">
+              <span style="min-width:56px">🎙 麦克风</span>
+              <input type="range" min="0" max="100" step="1" id="volMic"
+                     oninput="$('volMicV').textContent=this.value"
+                     onchange="setVolume('microphone', this.value)" style="width:180px">
+              <b id="volMicV" style="min-width:34px;text-align:right">—</b>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px">
+              <span style="min-width:56px">🗣 语速</span>
+              <input type="range" min="0.5" max="1.5" step="0.05" id="spdVal"
+                     oninput="$('spdShow').textContent=(+this.value).toFixed(2)+'x'"
+                     onchange="setSpeed(this.value)" style="width:180px">
+              <b id="spdShow" style="min-width:46px;text-align:right">—</b>
+            </label>
+            <span class="note" id="volMsg"></span>
+            <span class="note" style="opacity:.6">本地音色（CosyVoice）改了语速之后，
+              每句要整句合成完才出声，开口大约慢一秒；1.00x 不受影响。Piper 没有语速</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>本地模型</h2>
+        <div class="sub">Ollama 服务保持可访问，模型可按需预热或卸载；卸载同一模型也会影响正在使用它的其他应用。CosyVoice 默认按需启动，停止后语音按设置兜底。</div>
+        <div id="localServices" style="margin-top:12px">正在读取…</div>
+        <div class="msg" id="localServiceMsg"></div>
+      </div>
+    </section>
+
+    <section id="demo" hidden>
+      <div class="card">
+        <h2>动作</h2>
+        <div class="sub">点一下就做，用于演示和快速自检</div>
+        <div class="pad" id="motions"></div>
+      </div>
+
+      <div class="card">
+        <h2>情绪</h2>
+        <div class="sub">头部与天线的组合表达</div>
+        <div class="pad" id="emotions"></div>
+      </div>
+
+      <div class="card">
+        <h2>说话</h2>
+        <div class="sub">选了语气之后，动作和声音会一起变——不只是身体在演</div>
+        <textarea id="phrase" rows="2" placeholder="想让它说什么"></textarea>
+        <div class="actions">
+          <label style="flex:0 0 auto">
+            <div class="note">语气</div>
+            <select id="sayMood" style="min-width:110px"></select>
+          </label>
+          <button class="test" onclick="doSpeak()" id="btnSay">▶ 让它说</button>
+          <button class="ghost" onclick="$('phrase').value=defaultPhrase">恢复默认</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>看看</h2>
+        <div class="sub">拍一张它此刻看到的画面</div>
+        <div class="actions" style="margin-top:0">
+          <button class="test" onclick="doPhoto()" id="btnShot">▶ 拍一张</button>
+          <span class="note" id="shotInfo"></span>
+        </div>
+        <img id="shot" alt="" hidden>
+      </div>
+
+      <div class="card">
+        <h2>唱歌</h2>
+        <div class="sub">它会先说一句，然后边唱边跳；不选情绪就随机</div>
+        <div class="actions" style="margin-top:0">
+          <button class="test" onclick="playMusic()" id="btnPlay">▶ 唱一个</button>
+          <button class="ghost" onclick="doDance()" id="btnDance">跳一个（不放歌）</button>
+          <button class="ghost" onclick="doBodyTurn()" id="btnTurnBody">↻ 转个身</button>
+          <button class="ghost" onclick="stopMusic()">■ 停</button>
+          <span class="note" id="musicInfo"></span>
+        </div>
+        <div class="pad" id="moodPad" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>看看并说出来</h2>
+        <div class="sub">拍一张，交给视觉模型，然后它自己说出来</div>
+        <div class="actions" style="margin-top:0">
+          <button class="test" onclick="doLookSay()" id="btnLook">▶ 让它看一眼</button>
+          <span class="note" id="lookInfo"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>循声看人</h2>
+        <div class="sub">谁说话它就转过去看谁，安静时不动</div>
+        <div class="actions" style="margin-top:0">
+          <button class="test" onclick="doFollow()" id="btnFollow">▶ 跟随 8 秒</button>
+          <span class="note" id="followInfo"></span>
+        </div>
+      </div>
+
+      <div class="msg" id="demoMsg"></div>
+    </section>
+
+    <section id="talk" hidden>
+      <div class="card">
+        <h2>跟它说话</h2>
+        <div class="sub">
+          对话跑在服务器上，这个页面只是看和控制——刷新不会打断它。
+          <b>连续对话</b>：它说完麦克风自己再开，你接着说就行；连着两个窗口没人说话它自己收摊。
+          安静环境用这个。<br>
+          <b>逐轮按下</b>：按一次听一轮。<b>吵闹的展台用这个</b>——实测有人活动的房间里，
+          三成的声音帧本身就够触发门槛，连续模式会整天在回答房间。<br>
+          <b>注意</b>：它说话的时候麦克风是关的，所以打断不了，得等它说完。
+        </div>
+        <div class="actions" style="margin-top:0;align-items:center">
+          <select id="talkMode" style="min-width:150px">
+            <option value="continuous">连续对话（安静环境）</option>
+            <option value="turn">逐轮按下（吵闹展台）</option>
+          </select>
+          <button class="test" onclick="startTalk()" id="btnTalkStart">▶ 开始对话</button>
+          <button class="test" onclick="takeTurn()" id="btnTurn" disabled hidden>🎙 说一句</button>
+          <button class="ghost" onclick="skipTurn()" id="btnSkip" disabled>⏭ 结束本轮</button>
+          <button class="ghost" onclick="stopTalk()" id="btnTalkStop" disabled>■ 结束对话</button>
+          <span class="note" id="talkInfo"></span>
+        </div>
+        <div class="msg" id="talkMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>记录</h2>
+        <div class="sub" id="talkStats"></div>
+        <div id="talkLog"></div>
+      </div>
+    </section>
+
+    <section id="music" hidden>
+      <div class="card">
+        <h2>上传</h2>
+        <div class="sub">上传后立即转码成机器人喇叭要的格式并统一响度，播放时不再有任何处理</div>
+        <div class="actions" style="margin-top:0;justify-content:flex-end">
+          <button class="ghost" onclick="stopHere()">■ 停止播放</button>
+        </div>
+        <div class="actions" style="margin-top:0;align-items:flex-end">
+          <label style="flex:1;min-width:180px">
+            <div class="note">音频文件</div>
+            <input type="file" id="mp3" accept="audio/*">
+          </label>
+          <label style="flex:1;min-width:140px">
+            <div class="note">曲名</div>
+            <input type="text" id="mp3title" placeholder="留空则用文件名">
+          </label>
+        </div>
+        <div class="actions" style="align-items:flex-end">
+          <label style="flex:1;min-width:150px">
+            <div class="note">类别 · 决定播放时是否先报幕</div>
+            <select id="mp3kind"></select>
+          </label>
+          <label style="flex:1;min-width:150px">
+            <div class="note">情绪 · 决定「放首开心的」挑到谁</div>
+            <select id="mp3mood"></select>
+          </label>
+        </div>
+        <div class="actions" style="align-items:flex-end">
+          <label style="flex:1;min-width:200px">
+            <div class="note">归到哪个音色 · 只有这个音色在用时才唱得出来</div>
+            <select id="mp3voice"></select>
+          </label>
+          <button class="test" onclick="uploadMusic()" id="btnUp">上传</button>
+        </div>
+        <div class="note" style="margin-top:10px;opacity:.7;line-height:1.7">
+          <b>歌曲</b>：播放前它会先说一句「我给你唱一个」再开始，演示页的「唱一个」只挑这类。<br>
+          <b>背景音乐</b>：直接播，不报幕。<br>
+          <b>音色</b>：歌跟着音色走，换了音色，别的音色的歌就不唱了——因为一开口就露馅。
+          伴奏和纯音乐选「不限音色」，谁都能放。
+        </div>
+        <div class="msg" id="musicMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>曲库</h2>
+        <div class="sub" id="trackCount"></div>
+        <div id="tracks"></div>
+      </div>
+    </section>
+
+    <section id="voices" hidden>
+      <div class="card">
+        <h2>上传一段录音，克隆成它的声音</h2>
+        <div class="sub">本地合成用的是零样本克隆：给它几秒钟的人声，它就能用那个音色说任何话</div>
+        <div class="actions" style="margin-top:0;align-items:flex-end">
+          <label style="flex:1;min-width:180px">
+            <div class="note">录音文件 · <span id="voiceLen"></span></div>
+            <input type="file" id="voiceFile" accept="audio/*">
+          </label>
+          <label style="flex:1;min-width:140px">
+            <div class="note">叫什么</div>
+            <input type="text" id="voiceName" placeholder="留空则用文件名">
+          </label>
+        </div>
+        <div class="actions" style="align-items:flex-end">
+          <label style="flex:1">
+            <div class="note">这段录音说的是什么 · <b>必填</b></div>
+            <input type="text" id="voiceSaid" placeholder="一字不差地写下来，标点可以不要">
+          </label>
+          <button class="test" onclick="uploadVoice()" id="btnVoiceUp">上传</button>
+        </div>
+        <div class="note" style="margin-top:10px;opacity:.7;line-height:1.7">
+          <b>为什么要填文本：</b>克隆是拿声音和文字对齐来学的。只给声音不给字，
+          学出来的音色像、节奏不像，而且听的时候说不出哪里不对。<br>
+          <b>录音怎么录最好：</b>安静房间、一口气说完、不要背景音乐，正常语速。<br>
+          <b>换音色会影响唱歌：</b>歌是按音色绑定的——现有的歌是旧音色唱的，
+          换了新音色它就不唱了，要用新音色重新录。
+        </div>
+        <div class="msg" id="voiceMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>音色库</h2>
+        <div class="sub" id="voiceCount"></div>
+        <div class="note">长录音可尝试「快速参考」，减少合成等待。声音细节可能不同，试听后决定；随时可恢复完整参考。</div>
+        <div id="voiceList"></div>
+      </div>
+    </section>
+
+    <section id="config" hidden>
+      <div id="cards"></div>
+      <div class="bar">
+        <div class="actions" style="margin:0">
+          <button onclick="save()" id="btnSave">保存全部</button>
+          <button class="ghost" onclick="load()">放弃修改</button>
+        </div>
+      </div>
+      <div class="msg" id="saveMsg"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = i => document.getElementById(i);
+let data = null;
+
+function show(id, el){
+  ["status","demo","talk","music","voices","config"].forEach(s => $(s).hidden = s !== id);
+  if(id === "talk") pollTalk(); else stopPolling();
+  if(id === "voices") loadVoices();
+  // Reloaded on arrival, not only at startup: a voice cloned on the other
+  // page has to be in this one's "which voice" list without a refresh.
+  if(id === "music") loadMusic();
+  document.querySelectorAll("nav a").forEach(a => a.classList.remove("on"));
+  el.classList.add("on");
+}
+function msg(el, text, ok){
+  const n = $(el); n.textContent = text; n.className = "msg show " + (ok ? "ok":"bad");
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function loadStatus(){
+  try{
+    const r = await (await fetch("/api/status")).json(), d = r.data || {}, cam = d.camera || {};
+    const link = d.link || {};
+    // Connected is not the same as working: a link that drops every few
+    // minutes answers between drops and loses the audio pushed across it.
+    const shaky = link.drops > 0 || link.round_trip_ms > 150;
+    $("hConn").className = "dot " + (!d.connected ? "bad" : shaky ? "warn" : "ok");
+    $("hMove").className = "dot " + (d.can_move ? "ok":"warn");
+    $("hCam").className  = "dot " + (cam.running ? (cam.age_ms < 5000 ? "ok":"warn"):"bad");
+    if(d.config_only){
+      // The page must not look like a working robot when no robot is attached.
+      $("stats").innerHTML =
+        `<div class="stat" style="grid-column:1/-1"><div class="k">仅配置模式</div>`+
+        `<div class="v">这个进程没有连接机器人，只能改配置。<br>`+
+        `要控制机器人，去掉 <code>--config-only</code> 重启控制台。</div></div>`;
+      ["hConn","hMove","hCam"].forEach(i => $(i).className = "dot warn");
+      return;
+    }
+    if(d.media_path && d.media_path.verdict === "elsewhere"){
+      msg("connMsg", d.media_path.detail, false);
+    }
+    $("stats").innerHTML = [
+      ["连接", !d.connected ? "断开"
+              : link.drops ? `已连接（掉过 ${link.drops} 次，最近 ${link.seconds_since_drop}s 前）`
+              : "已连接"],
+      ["链路往返", link.round_trip_ms == null ? "-"
+                : `${link.round_trip_ms}ms` + (link.round_trip_ms > 150 ? "　⚠ 偏慢" : "")],
+      ["能否运动", d.can_move ? "可以":"电机未启用"],
+      ["当前状态", r.state ?? "-"],
+      // The base only turns during a dance, a greeting or a song. A reading
+      // that is not near zero while nothing is playing means something left
+      // it turned — 一键自检 or 复位 puts it back.
+      // 5°, not 1°: the base reads -1.3° sitting untouched and settles about
+      // 4° off after a full turn, so a tighter threshold reports a robot that
+      // is facing forward as facing slightly right, every time.
+      ["身体朝向", d.body_yaw_deg == null ? "-"
+                 : (Math.abs(d.body_yaw_deg) < 5 ? "正前方"
+                    : `${d.body_yaw_deg > 0 ? "左" : "右"} ${Math.abs(d.body_yaw_deg).toFixed(0)}°`)],
+      ["daemon", d.daemon_version ?? "-"],
+      ["摄像头", cam.running ? `${cam.age_ms}ms 前` : "未运行"],
+      // The round trip above measures the control link. This measures where
+      // the camera and microphone actually arrive, which is a different
+      // connection and once spent an afternoon on Wi-Fi with everything else
+      // on this page reading perfect.
+      ["音视频走", !d.media_path ? "-"
+                 : d.media_path.verdict === "ok"
+                   ? `${d.media_path.interface} · ${d.media_path.rx_kbps} KB/s`
+                 : d.media_path.verdict === "elsewhere"
+                   ? `⚠ 没走 ${d.media_path.interface}（${d.media_path.rx_kbps} KB/s）`
+                 : "判断中…"],
+      ["后台在跑", (d.jobs && d.jobs.length)
+                 ? `${d.jobs.length} 个：${d.jobs.join("、")}`
+                 : (d.current_motion ? d.current_motion : "无")],
+      ["未起来的部件", (d.problems && d.problems.length) ? d.problems.join("；") : "无"],
+      ["最近错误", d.last_error ?? "无"],
+    ].map(([k,v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  }catch(e){
+    ["hConn","hMove","hCam"].forEach(i => $(i).className = "dot bad");
+    $("stats").innerHTML = `<div class="stat"><div class="k">无法连接 ReachyStudio</div><div class="v">${esc(e)}</div></div>`;
+  }
+}
+
+async function loadLocalServices(){
+  try{
+    const r = await (await fetch("/api/local-services")).json();
+    if(!r.ok) throw new Error(r.error || "状态读取失败");
+    const o = r.data.ollama, c = r.data.cosyvoice;
+    const model = o.configured_model;
+    const loaded = o.loaded.find(x => x.name === model);
+    const gib = bytes => bytes ? ` · Ollama 报告占用 ${(bytes/1073741824).toFixed(1)} GiB` : "";
+    const ollamaText = o.service !== "ready" ? "服务未运行" : !model ? "未配置对话模型"
+      : loaded ? `${model} 已加载${gib(loaded.size_vram)}` : `${model} 未加载`;
+    const others = o.loaded.filter(x => x.name !== model).map(x => x.name);
+    const cosyText = c.ready ? (c.cuda ? "已就绪 · GPU" : "已就绪 · 仅 CPU")
+      : c.service === "starting" ? "启动中" : "未运行";
+    $("hOllama").className = "dot " + (loaded ? "ok" : o.service === "ready" ? "warn" : "bad");
+    $("hCosy").className = "dot " + (c.ready && c.cuda ? "ok" : c.ready || c.service === "starting" ? "warn" : "bad");
+    $("localServices").innerHTML = `
+      <div class="service-row"><div><b>Ollama</b>　${esc(ollamaText)}
+        <div class="detail">${others.length ? `其他已加载：${esc(others.join("、"))}。` : ""}
+        ${o.error ? esc(o.error) : "模型保持加载，直到你点击卸载或 Ollama 服务重启。"}</div></div>
+        <div class="actions" style="margin:0">
+          <button class="ghost" onclick="controlLocal('ollama','warm')" ${!o.managed || !model || o.service !== "ready" || loaded ? "disabled" : ""}>预热模型</button>
+          <button class="ghost" onclick="controlLocal('ollama','unload')" ${!o.managed || !loaded ? "disabled" : ""}>卸载模型</button>
+        </div></div>
+      <div class="service-row"><div><b>CosyVoice</b>　${esc(cosyText)}
+        <div class="detail">${c.error ? esc(c.error) : c.configured ? "当前语音已选 CosyVoice。" : "当前未选为主语音。"}</div></div>
+        <div class="actions" style="margin:0">
+          <button class="ghost" onclick="controlLocal('cosyvoice','start')" ${!c.managed || c.ready || c.service === "starting" ? "disabled" : ""}>启动</button>
+          <button class="ghost" onclick="controlLocal('cosyvoice','stop')" ${!c.managed || c.service === "off" ? "disabled" : ""}>停止</button>
+        </div></div>`;
+  }catch(e){
+    ["hOllama","hCosy"].forEach(i => $(i).className = "dot bad");
+    $("localServices").textContent = "无法读取本地模型状态：" + e;
+  }
+}
+
+async function controlLocal(service, action){
+  msg("localServiceMsg", "正在" + ({warm:"预热",unload:"卸载",start:"启动",stop:"停止"}[action] || action) + "…", true);
+  try{
+    const r = await post("/api/local-services/control", {service, action});
+    msg("localServiceMsg", r.ok ? "操作完成" : (r.error || "操作失败"), !!r.ok);
+  }catch(e){ msg("localServiceMsg", "请求失败：" + e, false); }
+  loadLocalServices();
+}
+
+const SEGMENT_NOTE = {
+  "域名解析": "每次新连接都先付这笔钱",
+  "说话（TTS）": "从请求到第一段声音",
+  "视觉主机": "握手往返，不含模型思考",
+  "对话模型": "一次完整回答",
+};
+
+async function doNetcheck(){
+  $("btnNet").disabled = true;
+  const box = $("netReport");
+  box.hidden = false;
+  box.innerHTML = `<div class="note">正在量……真实调用，不是 ping，约二十秒。</div>`;
+  try{
+    const r = await post("/api/netcheck");
+    if(!r.ok) return report(r);
+    const d = r.data;
+    // The first hop leads, because when it is unsteady every number below it
+    // is a consequence — and reading those as "the model is slow" sends
+    // somebody to change a model that was never the problem.
+    const hop = d.uplink["到路由器"] || "";
+    const bad = hop.includes("抖得厉害");
+    const rows = d.paths.map(p => {
+      if(p.skipped) return `<tr><td>${esc(p.name)}</td><td colspan="3" style="opacity:.5">跳过：${esc(p.skipped)}</td></tr>`;
+      if(p.error)   return `<tr><td>${esc(p.name)}</td><td colspan="3" style="color:#e06c5a">走不通　${esc(p.error)}</td></tr>`;
+      const colour = p.median_ms > 3000 ? "#e06c5a" : p.median_ms > 1500 ? "#d9a441" : "#5fb87a";
+      return `<tr><td>${esc(p.name)}</td>`
+           + `<td style="text-align:right;color:${colour}"><b>${p.median_ms}ms</b></td>`
+           + `<td style="text-align:right;opacity:.55">${p.min_ms}–${p.max_ms}ms</td>`
+           + `<td class="note" style="opacity:.55">${esc(SEGMENT_NOTE[p.name] || "")}</td></tr>`;
+    }).join("");
+    box.innerHTML =
+      `<div style="margin-bottom:8px;color:${bad ? "#e06c5a" : "#9a9a9a"}">`
+      + `<b>到路由器</b>　${esc(hop)}</div>`
+      + `<table style="width:100%;border-collapse:collapse">${rows}</table>`
+      + `<div style="margin-top:10px;padding-top:8px;border-top:1px solid #222">`
+      + `<b style="color:${bad ? "#e06c5a" : "#5fb87a"}">${esc(d.verdict)}</b></div>`
+      + `<div class="note" style="opacity:.5;margin-top:6px">`
+      + `${esc(Object.entries(d.uplink).filter(([k]) => k !== "到路由器")
+              .map(([k,v]) => k + "：" + v).join("　"))}<br>`
+      + `${esc(Object.entries(d.proxy).map(([k,v]) => k + "：" + v).join("　"))}<br>`
+      + `识别（ASR）不在这里 —— 探它要有人说话，它的数字在「对话」页和 reachystudio runs 里。<br>`
+      + `机器人自己那条链路也不在这里 —— 它走网线，上面的「链路往返」才是它。</div>`;
+  }catch(e){ box.innerHTML = `<div class="note" style="color:#e06c5a">请求失败：${esc(e)}</div>`; }
+  finally{ $("btnNet").disabled = false; }
+}
+
+async function loadVolume(){
+  try{
+    const r = await (await fetch("/api/robot/volume")).json();
+    if(!r.ok){ $("volMsg").textContent = "读不到音量"; return; }
+    $("volSpk").value = r.data.speaker;  $("volSpkV").textContent = r.data.speaker;
+    $("volMic").value = r.data.microphone; $("volMicV").textContent = r.data.microphone;
+    $("volMsg").textContent = r.data.device || "";
+  }catch(e){ $("volMsg").textContent = "读不到音量"; }
+}
+
+async function setVolume(which, value){
+  // Read back what the mixer actually took, rather than trusting the slider:
+  // a value the hardware clamps or ignores would otherwise look applied.
+  $("volMsg").textContent = "设置中…";
+  try{
+    const r = await post("/api/robot/volume", {[which]: value});
+    if(!r.ok){ $("volMsg").textContent = r.error?.message || "设置失败"; return; }
+    $("volSpk").value = r.data.speaker;  $("volSpkV").textContent = r.data.speaker;
+    $("volMic").value = r.data.microphone; $("volMicV").textContent = r.data.microphone;
+    $("volMsg").textContent = "已设置";
+  }catch(e){ $("volMsg").textContent = "设置失败：" + e; }
+}
+
+async function loadSpeed(){
+  try{
+    const r = await (await fetch("/api/robot/voice-speed")).json();
+    if(!r.ok) return;
+    $("spdVal").value = r.data.speed;
+    $("spdShow").textContent = (+r.data.speed).toFixed(2) + "x";
+  }catch(e){ /* the voice may not have a rate; the slider just stays blank */ }
+}
+
+async function setSpeed(v){
+  // Applied to the running voice, not only saved: rate is judged by ear and
+  // a setting you cannot hear until a restart cannot be judged at all.
+  $("volMsg").textContent = "设置中…";
+  try{
+    const r = await post("/api/robot/voice-speed", {speed: v});
+    if(!r.ok){ $("volMsg").textContent = r.error?.message || "设置失败"; return; }
+    $("spdVal").value = r.data.speed;
+    $("spdShow").textContent = (+r.data.speed).toFixed(2) + "x";
+    $("volMsg").textContent = "语速 " + (+r.data.speed).toFixed(2) + "x，下一句就生效";
+  }catch(e){ $("volMsg").textContent = "设置失败：" + e; }
+}
+
+async function doPowerOff(){
+  // Asked before doing, because the way back is walking over and pressing
+  // the button on the robot.
+  if(!confirm("关闭机器人？\n\n关掉之后只能到机器人跟前手动开机。")) return;
+  const btn = $("btnPower");
+  btn.disabled = true;
+  msg("connMsg", "正在关机…", true);
+  try{
+    const r = await post("/api/robot/power-off");
+    if(r.ok){
+      msg("connMsg", "已发出关机命令。等指示灯灭了再断电源。", true);
+    }else{
+      msg("connMsg", (r.error?.message || "关机失败"), false);
+      $("repairReport").innerHTML =
+        `<div class="note" style="margin-top:10px">${esc(r.error?.remedy || "")}</div>`;
+    }
+  }catch(e){
+    msg("connMsg", "关机失败：" + e, false);
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function doStopAll(){
+  // For the case the rest of this page cannot see: the robot is moving and
+  // every reading here says idle.
+  const btn = $("btnStopAll");
+  btn.disabled = true;
+  $("repairReport").innerHTML = "";
+  msg("connMsg", "正在停…", true);
+  try{
+    const r = await post("/api/robot/stop-all");
+    const d = r.data || {};
+    const n = (d.stopped || []).length;
+    const bits = [];
+    if(n) bits.push(`停掉 ${n} 个后台任务（${d.stopped.join("、")}）`);
+    if(d.music_stopped) bits.push("停了音乐");
+    bits.push(d.settled ? "已回到停放姿态" : "没能回到停放姿态");
+    // "Stopped nothing" and "stopped three things" mean opposite next steps,
+    // so say which happened rather than just "done".
+    msg("connMsg", n || d.music_stopped ? bits.join("，") + "。"
+                 : "没有后台任务在跑。" + bits.join("，") + "。如果它还在动，那不是软件在指挥它。",
+        true);
+  }catch(e){
+    msg("connMsg", "停不下来：" + e, false);
+  }finally{
+    btn.disabled = false;
+    refresh();
+  }
+}
+
+async function doFind(){
+  const btn = $("btnFind");
+  btn.disabled = true;
+  $("repairReport").innerHTML = "";
+  msg("connMsg", "在本机所在的网段里找…（十几秒）", true);
+  try{
+    const r = await post("/api/robot/find");
+    const d = r.data;
+    if(!d.found.length){
+      msg("connMsg", "没找到。机器人上电了吗？和这台机器在同一个网络吗？", false);
+      $("repairReport").innerHTML =
+        `<div class="note" style="margin-top:10px;opacity:.7">搜过：${d.searched.map(esc).join("、") || "（没有可用网卡）"}</div>`;
+      return;
+    }
+    msg("connMsg", `找到 ${d.found.length} 台。`, true);
+    $("repairReport").innerHTML =
+      `<div class="note" style="margin-top:12px;opacity:.7">搜过：${d.searched.map(esc).join("、")}</div>`
+      + d.found.map(f => `
+        <div style="padding:6px 0;border-bottom:1px solid #1a1a1a;display:flex;
+             align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <b>${esc(f.host)}</b>${f.host === d.current ? '　<span class="note">（当前）</span>' : ""}
+            <div class="note" style="opacity:.6">daemon ${esc(f.version || "?")}　${f.round_trip_ms}ms　${esc(f.via)}</div>
+          </div>
+          ${f.host === d.current ? "" :
+            `<button class="ghost" onclick="useRobot('${f.host}')">用这个</button>`}
+        </div>`).join("");
+  }catch(e){ msg("connMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; }
+}
+
+async function useRobot(host){
+  const r = await (await fetch("/api/config", {method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({settings:{"robot.host": host}})})).json();
+  if(!r.ok) return msg("connMsg", "保存失败：" + JSON.stringify(r.rejected || r.error), false);
+  msg("connMsg", `已把地址改成 ${host}，正在重新连接…`, true);
+  await doReconnect();
+  load();
+}
+
+async function doRepair(){
+  const btn = $("btnRepair");
+  btn.disabled = true;
+  $("repairReport").innerHTML = "";
+  msg("connMsg", "正在自检并修复…（十几秒）", true);
+  try{
+    const r = await post("/api/robot/repair");
+    const d = r.data;
+    msg("connMsg", d.healthy ? "都正常了。" : "还有问题没解决，见下面。", d.healthy);
+    const row = (s, kind) => `
+      <div style="padding:5px 0;border-bottom:1px solid #1a1a1a">
+        <span style="color:${s.ok ? "#4ade80" : "#f87171"}">${s.ok ? "✓" : "✗"}</span>
+        <b>${esc(s.name)}</b>　<span class="note">${esc(s.detail)}</span>
+        ${s.remedy && !s.ok ? `<div class="note" style="opacity:.75;margin-top:2px">→ ${esc(s.remedy)}</div>` : ""}
+      </div>`;
+    $("repairReport").innerHTML =
+      `<div class="note" style="margin-top:12px;opacity:.7">做了什么</div>`
+      + d.actions.map(s => row(s, "action")).join("")
+      + `<div class="note" style="margin-top:12px;opacity:.7">修完之后的检查</div>`
+      + d.checks.map(s => row(s, "check")).join("");
+  }catch(e){ msg("connMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; loadStatus(); }
+}
+
+async function doReconnect(){
+  const btn = $("btnReconn");
+  btn.disabled = true;
+  $("connInfo").textContent = "";
+  msg("connMsg", "正在重连…（最多十几秒）", true);
+  try{
+    const r = await post("/api/robot/reconnect");
+    if(r.ok){
+      const p = r.data.problems || [];
+      msg("connMsg", p.length ? "连上了，但这些没起来：" + p.join("；") : "连上了。", !p.length);
+      $("connInfo").textContent = `相机 ${r.data.camera ? "已启动":"未启动"}`;
+    } else {
+      msg("connMsg", `失败：${r.error?.message ?? ""}\n${r.error?.remedy ?? ""}`, false);
+    }
+  }catch(e){ msg("connMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; loadStatus(); }
+}
+
+async function doRestore(){
+  const btn = $("btnRestore");
+  btn.disabled = true;
+  msg("connMsg", "重启相机与音频…", true);
+  try{
+    const r = await post("/api/robot/restore");
+    msg("connMsg", r.ok ? "都起来了。" : ("还有问题：" + (r.error?.message ?? "")), r.ok);
+    $("connInfo").textContent = `相机 ${r.data.camera ? "已启动":"未启动"}`;
+  }catch(e){ msg("connMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; loadStatus(); }
+}
+
+function fieldHTML(f){
+  const s = data.settings[f.key];
+  if(!s) return "";
+  const badge = {default:"默认", database:"数据库", environment:"环境变量"}[s.source];
+  let control;
+  if(f.kind === "select"){
+    control = `<select id="i_${f.key}">` + f.options.map(o =>
+      `<option value="${esc(o.value)}"${String(s.value)===o.value?" selected":""}>${esc(o.label)}</option>`).join("") + `</select>`;
+  }else if(f.kind === "multiline"){
+    // A persona is a paragraph and reference material is pages of one. Both
+    // were in a single-line box, where you edit them by scrolling sideways.
+    control = `<textarea id="i_${f.key}" rows="${f.key.endsWith("knowledge") ? 12 : 4}"
+        placeholder="${esc(f.placeholder || "")}"
+        style="margin-top:0;font-size:13.5px;line-height:1.7">${esc(s.value)}</textarea>`;
+  }else{
+    control = `<input id="i_${f.key}" data-kind="${f.kind}" value="${esc(s.value)}"
+        placeholder="${esc(f.placeholder || (f.kind==="secret" ? "未设置":""))}">`;
+  }
+  const counter = f.kind === "multiline"
+    ? `<span class="note" id="n_${f.key}" style="opacity:.6"></span>` : "";
+  return `<div class="f">
+      <label>${esc(f.label)}${f.note?`<span class="hint">${esc(f.note)}</span>`:""}</label>
+      <div class="wrap" style="${f.kind === "multiline" ? "display:block" : ""}">${control}
+        <span class="src ${s.source}">${badge}</span>${counter}</div>
+    </div>`;
+}
+
+// Collapsed by default. Six cards of settings on one page is a wall, and
+// the thing you came to change is somewhere in the middle of it. The card
+// that is open stays open across a reload, because the usual reason to open
+// one is to change a value and watch what it does — repeatedly.
+function cardHTML(c){
+  const open = openCards.has(c.id);
+  return `<div class="card" style="padding-bottom:${open ? "" : "14px"}">
+    <div onclick="toggleCard('${c.id}')" style="cursor:pointer;display:flex;
+         align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <h2 style="margin:0">${esc(c.title)}</h2>
+        ${c.subtitle?`<div class="sub" style="margin-top:2px">${esc(c.subtitle)}</div>`:""}
+      </div>
+      <div class="note" style="opacity:.6;white-space:nowrap">
+        ${c.fields.length} 项　${open ? "▲" : "▼"}
+      </div>
+    </div>
+    <div ${open ? "" : "hidden"} style="margin-top:14px">
+      ${c.note?`<div class="note">${esc(c.note)}</div>`:""}
+      ${c.fields.map(fieldHTML).join("")}
+      ${c.test?`<div class="actions">
+          <button class="test" onclick="runTest('${c.id}','${c.test}',this)">⚡ ${esc(c.test_label)}</button>
+        </div><div class="msg" id="m_${c.id}"></div>`:""}
+    </div>
+  </div>`;
+}
+
+let openCards = new Set(JSON.parse(localStorage.getItem("openCards") || "[]"));
+
+function toggleCard(id){
+  // Save first: rebuilding the cards throws away the inputs, so anything
+  // typed and not saved would vanish on a fold. Keep the values instead.
+  keepEdits();
+  openCards.has(id) ? openCards.delete(id) : openCards.add(id);
+  try{ localStorage.setItem("openCards", JSON.stringify([...openCards])); }catch(e){}
+  renderCards();
+}
+
+function countChars(){
+  // Two thousand characters is the advice; a number you can see is what makes
+  // it advice rather than a sentence in a hint nobody re-reads.
+  document.querySelectorAll('textarea[id^="i_"]').forEach(el => {
+    const out = $("n_" + el.id.slice(2));
+    if(!out) return;
+    const n = el.value.length;
+    out.textContent = n ? `${n} 字` + (n > 2000 ? "　偏长了，模型每轮都要读一遍" : "") : "";
+    out.style.color = n > 2000 ? "var(--warn)" : "";
+    el.oninput = countChars;
+  });
+}
+
+function keepEdits(){
+  if(!data) return;
+  for(const c of data.cards) for(const f of c.fields){
+    const el = $("i_" + f.key);
+    if(el) edited[f.key] = el.value;
+  }
+}
+
+function renderCards(){
+  $("cards").innerHTML = data.cards.map(cardHTML).join("");
+  for(const key in edited){
+    const el = $("i_" + key);
+    if(el) el.value = edited[key];
+  }
+  countChars();
+}
+
+let edited = {};
+
+async function load(){
+  data = await (await fetch("/api/config")).json();
+  $("dbpath").textContent = data.database;
+  edited = {};
+  renderCards();
+  if(data.unknown.length) msg("saveMsg", "数据库里有本版本不认识的配置项：" + data.unknown.join(", "), false);
+}
+
+async function save(){
+  const payload = {};
+  keepEdits();
+  for(const c of data.cards) for(const f of c.fields){
+    const value = edited[f.key];
+    if(value === undefined) continue;
+    if(String(value) !== String(data.settings[f.key].value ?? "")) payload[f.key] = value;
+  }
+  if(!Object.keys(payload).length) return msg("saveMsg","没有改动", true);
+  $("btnSave").disabled = true;
+  try{
+    const r = await (await fetch("/api/config",{method:"PUT",
+      headers:{"Content-Type":"application/json"}, body:JSON.stringify({settings:payload})})).json();
+    if(r.ok){ msg("saveMsg", `已保存 ${r.saved.length} 项：${r.saved.join(", ")}\n${r.note}`, true); load(); }
+    else msg("saveMsg", "被拒绝：\n" + Object.entries(r.rejected || {"错误":r.error}).map(([k,v])=>`${k}: ${v}`).join("\n"), false);
+  } finally { $("btnSave").disabled = false; }
+}
+
+// What this card has on screen right now, saved or not. A test that read the
+// database instead meant trying a voice required saving it first — fine for a
+// provider and a key, not fine for an engine that has to load on a GPU and may
+// not come up at all.
+function cardEdits(id){
+  keepEdits();
+  const card = data.cards.find(c => c.id === id);
+  const out = {};
+  if(card) for(const f of card.fields){
+    if(edited[f.key] !== undefined) out[f.key] = edited[f.key];
+  }
+  return out;
+}
+
+async function runTest(id, url, btn){
+  btn.disabled = true;
+  const pending = cardEdits(id);
+  const unsaved = Object.keys(pending).filter(
+    k => String(pending[k]) !== String(data.settings[k].value ?? ""));
+  msg("m_"+id, unsaved.length ? `执行中…（用未保存的 ${unsaved.length} 项）` : "执行中…", true);
+  try{
+    const r = await (await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({settings:pending})})).json();
+    if(r.ok){
+      const d = r.data || {};
+      const bits = [];
+      if(d.first_audio_ms != null) bits.push(`首音 ${d.first_audio_ms}ms`);
+      if(d.speech_seconds != null) bits.push(`时长 ${d.speech_seconds}s`);
+      if(d.transcript !== undefined) bits.push(d.transcript ? `听到「${d.transcript}」` : "没有听到说话");
+      if(d.room_rms != null) bits.push(
+        `房间 ${d.room_rms}　门槛 ${d.threshold}　最响 ${d.peak_rms}` +
+        (d.voice_detected ? "" : "　（没越过门槛）"));
+      if(d.recorded_s != null) bits.push(`录了 ${d.recorded_s}s`);
+      if(d.asr_latency_ms != null) bits.push(`识别 ${d.asr_latency_ms}ms`);
+      if(d.motion) bits.push(`${d.motion} ${d.outcome}`);
+      if(d.text) bits.push(`「${d.text}」`);
+      if(d.first_token_ms != null) bits.push(`首字 ${d.first_token_ms}ms`);
+      if(d.model_ms != null) bits.push(`模型 ${d.model_ms}ms${d.thought ? "（想过）" : ""}`);
+      if(d.output_tokens != null) bits.push(`${d.input_tokens}→${d.output_tokens} tokens`);
+      // Emotion and actions are the evidence that the format contract held.
+      // A model that answers in prose gets neither, and the robot then goes
+      // still and flat without anything looking broken.
+      if(d.emotion) bits.push(`情绪 ${d.emotion}`);
+      if(Array.isArray(d.actions)) bits.push(d.actions.length
+        ? `动作 ${d.actions.join(" ")}` : "没给动作");
+      msg("m_"+id, `成功${r.provider?`（${r.provider}）`:""}　${bits.join("　")}`, true);
+    } else {
+      msg("m_"+id, `失败：${r.error?.message ?? r.error}\n${r.error?.remedy ?? ""}`, false);
+    }
+  }catch(e){ msg("m_"+id, "请求失败：" + e, false); }
+  finally{ btn.disabled = false; loadStatus(); }
+}
+
+let defaultPhrase = "";
+
+async function loadDemo(){
+  const a = await (await fetch("/api/demo/actions")).json();
+  defaultPhrase = a.default_phrase;
+  $("phrase").value = defaultPhrase;
+  const btn = m => `<button onclick="doMotion('${m.name}',this)">${esc(m.label)}</button>`;
+  $("motions").innerHTML = a.motions.map(btn).join("");
+  $("emotions").innerHTML = a.emotions.map(btn).join("");
+  $("sayMood").innerHTML = (a.voice_emotions || []).map(m =>
+    `<option value="${m.name}">${esc(m.label)}</option>`).join("");
+}
+
+async function post(url, body){
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
+                             body: JSON.stringify(body || {})});
+  return r.json();
+}
+
+function report(payload, extra){
+  if(payload.ok) msg("demoMsg", "成功　" + (extra || ""), true);
+  else msg("demoMsg", `失败：${payload.error?.message ?? "未知错误"}\n${payload.error?.remedy ?? ""}`, false);
+}
+
+async function doMotion(name, btn){
+  btn.disabled = true;
+  const started = performance.now();
+  try{
+    const r = await post("/api/demo/motion", {name});
+    report(r, `${name}　${Math.round(performance.now()-started)}ms`);
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; loadStatus(); }
+}
+
+async function doSpeak(){
+  const text = $("phrase").value.trim();
+  if(!text) return msg("demoMsg", "先输入要说的内容", false);
+  $("btnSay").disabled = true;
+  msg("demoMsg", "合成中…", true);
+  try{
+    const r = await post("/api/demo/speak", {text, emotion: $("sayMood").value});
+    report(r, r.ok ? `${r.data.emotion}　首音 ${r.data.first_audio_ms}ms　时长 ${r.data.speech_seconds}s` : "");
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ $("btnSay").disabled = false; }
+}
+
+async function doPhoto(){
+  $("btnShot").disabled = true;
+  try{
+    const r = await post("/api/demo/photo");
+    if(r.ok && r.image){
+      $("shot").src = r.image; $("shot").hidden = false;
+      $("shotInfo").textContent =
+        `${r.data.width}×${r.data.height}　帧龄 ${r.data.age_ms}ms` +
+        (r.data.too_dark ? "　⚠ 光线太暗" : "");
+      msg("demoMsg", "成功", true);
+    } else report(r);
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ $("btnShot").disabled = false; }
+}
+
+async function doFollow(){
+  const btn = $("btnFollow");
+  btn.disabled = true;
+  $("followInfo").textContent = "说话试试…";
+  msg("demoMsg", "跟随中，对着它说句话", true);
+  try{
+    const r = await post("/api/demo/follow", {seconds: 8});
+    if(r.ok){
+      const d = r.data;
+      $("followInfo").textContent =
+        d.moved ? `转了 ${d.moved} 次，最后朝向 ${d.last_angle_deg}°`
+        : d.heard ? `听到 ${d.heard} 次，都在正前方，没必要转`
+                  : "这 8 秒里没人说话";
+      msg("demoMsg", "成功", true);
+    } else { $("followInfo").textContent = ""; report(r); }
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; }
+}
+
+async function doLookSay(){
+  const btn = $("btnLook");
+  btn.disabled = true;
+  $("lookInfo").textContent = "";
+  msg("demoMsg", "看着呢…", true);
+  try{
+    const r = await post("/api/demo/look-and-say");
+    if(r.ok){
+      const d = r.data;
+      $("lookInfo").textContent =
+        `开口 ${d.answer_ms}ms　垫场「${d.filler}」${d.covered_ms}ms　首字 ${d.first_token_ms ?? "?"}ms`;
+      msg("demoMsg", `它说：「${d.text}」`, true);
+    } else { report(r); }
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ btn.disabled = false; }
+}
+
+let talkTimer = null;
+
+function stopPolling(){ if(talkTimer){ clearInterval(talkTimer); talkTimer = null; } }
+
+function pollTalk(){
+  stopPolling();
+  renderTalk();
+  // Polling rather than a long connection: reload the page mid-conversation
+  // and it still shows what is happening, because nothing lives here.
+  talkTimer = setInterval(renderTalk, 600);
+}
+
+const PHASES = {idle:"待机", listening:"听着…", thinking:"想…", speaking:"说着…",
+                error:"出错了"};
+
+// The last state the server reported. Buttons ask this rather than the mode
+// dropdown: a conversation can be started over the API with the dropdown
+// saying something else, and then the dropdown is a guess while this is not.
+let lastTalk = {};
+
+async function renderTalk(){
+  let s;
+  try{ s = await (await fetch("/api/talk")).json(); }
+  catch(e){ return; }
+  lastTalk = s;
+
+  const perTurn = s.running && s.continuous === false;
+  $("btnTalkStart").disabled = s.running;
+  $("talkMode").disabled = s.running;
+  // The press-to-talk button only exists in the mode that needs it: a button
+  // that does nothing in the mode you are in is a button you learn to ignore.
+  $("btnTurn").hidden = !perTurn;
+  $("btnTurn").disabled = !perTurn || s.busy;
+  $("btnSkip").disabled = !s.running || !s.busy;
+  $("btnTalkStop").disabled = !s.running;
+  // Say how close it is to hanging up, so ending on its own is not a surprise.
+  const quiet = (s.silent_windows || 0) > 0
+    ? `　没人说话 ${s.silent_windows}/${s.silent_limit}` : "";
+  // When the wake word is on, "not in a conversation" is not idle: it is
+  // listening for its name, and the page should say which names.
+  const w = s.wake || {};
+  const WAKE = {
+    waiting: () => `等待唤醒：${(w.phrases || []).join(" / ") || "…"}`
+      + (w.wake_failure ? `　⚠ 上次叫醒了但没开始对话：${w.wake_failure}` : ""),
+    conversing: () => "",
+    error: () => `唤醒词没在工作：${w.error}`,
+    off: () => "",
+  };
+  const waking = (WAKE[w.state] || (() => ""))();
+  $("talkInfo").textContent = s.running
+    ? `${s.brain}　${PHASES[s.phase] || s.phase}　${s.seconds}s${quiet}`
+    : waking;
+  $("talkInfo").style.color = (!s.running && w.state === "error") ? "#e06c5a" : "";
+  if(s.last_error) msg("talkMsg", "上一轮出错：" + s.last_error, false);
+
+  const st = s.stats || {};
+  // Which segment ate the afternoon. One number cannot say whether to change
+  // the recogniser, the model or the voice, and that is the question people
+  // have when they say it is slow.
+  const SEG = {asr:"识别", brain:"模型", cover:"垫场词", tool:"工具", tts:"合成"};
+  const parts = [["asr_ms_p50","识别"], ["brain_ms_p50","模型"],
+                 ["cover_ms_p50","垫场"], ["tool_ms_p50","工具"],
+                 ["tts_ms_p50","合成"]]
+    .filter(([k]) => st[k] != null && st[k] > 0)
+    .map(([k,label]) => `${label} ${st[k]}ms`).join("　");
+  // These survive 结束对话 now, so say which conversation they describe —
+  // otherwise a finished afternoon's numbers read as a live one's.
+  $("talkStats").innerHTML = s.history.length
+    ? esc((s.finished ? "上一次对话：" : "")
+        + `${st.turns ?? 0} 轮　没听到 ${st.heard_nothing ?? 0} 次　`
+        + `决策失败 ${st.brain_failures ?? 0} 次`
+        + (st.barge_ins ? `　打断 ${st.barge_ins} 次` : ""))
+      + (parts ? `<br><span style="opacity:.75">每轮中位：${esc(parts)}`
+                 + (st.slowest ? `　→ 最耗时是<b>${esc(SEG[st.slowest] || st.slowest)}</b>` : "")
+                 + `</span>` : "")
+    : "";
+
+  // The turn in progress, shown from the moment the recogniser answers. The
+  // gap it fills is the one where somebody is standing there wondering
+  // whether the robot heard them at all.
+  const live = s.in_flight;
+  const waiting = live
+    ? `<div style="padding:8px 0;border-bottom:1px solid #2a2a1a;background:#141410">
+         <div class="note" style="opacity:.85">你：${esc(live.heard)}
+           <span style="opacity:.6">（识别 ${live.asr_ms}ms）</span></div>
+         <div style="margin-top:3px;opacity:.6" id="liveWait">它：${
+           PHASES[s.phase] || s.phase}　${
+           // Both clocks are this machine's, so no skew to correct for. This
+           // is the number that says which segment is the slow one *while*
+           // it is being slow, rather than after the turn is over.
+           (Date.now()/1000 - live.since).toFixed(1)}s</div>
+       </div>` : "";
+
+  $("talkLog").innerHTML = (waiting + (s.history.length
+    ? s.history.slice().reverse().map(t => `
+        <div style="padding:8px 0;border-bottom:1px solid #1a1a1a">
+          <div class="note" style="opacity:.65">你：${esc(t.heard)}</div>
+          <div style="margin-top:3px">它：${esc(t.said || "（没说话）")}${
+            t.interrupted ? ` <span class="note" style="opacity:.6">（被你打断）</span>` : ""}</div>
+          <div class="note" style="opacity:.5;margin-top:2px">
+            ${esc(t.emotion)}${t.actions.length ? " · " + t.actions.map(esc).join(" ") : ""}
+            ${t.timing ? `　<span style="opacity:.8">识别 ${t.timing.asr_ms} · 模型 ${
+              t.timing.brain_ms}${t.timing.cover_ms ? " · 垫场 " + t.timing.cover_ms : ""}${
+              t.timing.tool_ms ? " · 工具 " + t.timing.tool_ms : ""} · 合成 ${
+              t.timing.tts_ms} ms</span>` : ""}
+          </div>
+        </div>`).join("")
+    : (waiting ? "" : `<div class="note" style="opacity:.6">还没有对话</div>`)));
+}
+
+async function startTalk(){
+  $("btnTalkStart").disabled = true;
+  const continuous = $("talkMode").value === "continuous";
+  const r = await post("/api/talk/start", {continuous});
+  if(!r.ok) return report2("talkMsg", r);
+  msg("talkMsg", continuous
+      ? "开始了，直接对着它说话就行，说完等它回答，然后接着说。"
+      : "开始了。每说一句之前，先点「说一句」。", true);
+  renderTalk();
+}
+
+async function takeTurn(){
+  $("btnTurn").disabled = true;
+  const r = await post("/api/talk/turn");
+  if(!r.ok) report2("talkMsg", r);
+  renderTalk();
+}
+
+async function skipTurn(){
+  $("btnSkip").disabled = true;
+  const r = await post("/api/talk/skip");
+  // Two modes, two different next steps. Saying "麦克风已经重新打开" in
+  // press-to-talk was telling somebody to talk to a robot that is not
+  // listening — and then it looks broken for a reason that is the message.
+  msg("talkMsg", !r.skipped
+      ? "这一轮已经结束了，没有可跳过的。"
+      : (lastTalk.continuous !== false
+         ? "这一轮跳过了，麦克风已经重新打开。"
+         : "这一轮跳过了。要接着说，点「说一句」。"), true);
+  renderTalk();
+}
+
+async function stopTalk(){
+  await post("/api/talk/stop");
+  msg("talkMsg", "对话结束了。", true);
+  renderTalk();
+}
+
+function report2(where, payload){
+  msg(where, `失败：${payload.error?.message ?? "未知错误"}\n${payload.error?.remedy ?? ""}`, false);
+}
+
+let moods = [];
+
+let kindLabels = {};
+
+async function loadMusic(){
+  const d = await (await fetch("/api/music")).json();
+  moods = d.emotions;
+  d.kinds.forEach(k => kindLabels[k.name] = k.label);
+  $("mp3mood").innerHTML = moods.map(m => `<option value="${m.name}">${esc(m.label)}</option>`).join("");
+  $("mp3kind").innerHTML = d.kinds.map(k => `<option value="${k.name}">${esc(k.label)}</option>`).join("");
+  $("moodPad").innerHTML = moods.map(m =>
+    `<button onclick="playMusic('${m.name}')">${esc(m.label)}</button>`).join("");
+  const voice = d.voice || "";
+  // The voice in use comes first and is preselected: most uploads are songs
+  // this voice just sang. "Any voice" is for instrumentals.
+  $("mp3voice").innerHTML = (d.voices || []).map(v =>
+    `<option value="${esc(v.id)}"${v.current ? " selected" : ""}>${esc(v.name)}${v.current ? "（现在用的）" : ""}</option>`
+  ).join("") + `<option value="">不限音色（伴奏、纯音乐，谁都能放）</option>`;
+  const names = {};
+  (d.voices || []).forEach(v => names[v.id] = v.name);
+  const mine = t => !t.voice || t.voice === voice;
+  const strangers = d.tracks.filter(t => !mine(t)).length;
+  $("trackCount").textContent = d.tracks.length
+    ? `${d.tracks.length} 首` + (strangers ? `（${strangers} 首是别的音色的，不会唱）` : "")
+    : "";
+  $("tracks").innerHTML = d.tracks.length
+    ? d.tracks.map(t => `<div class="note" style="padding:5px 0;border-bottom:1px solid #1a1a1a;${mine(t) ? "" : "opacity:.45"}">
+        ${esc(t.title)}　<span style="opacity:.6">${esc(kindLabels[t.kind] || t.kind)} · ${esc(labelOf(t.emotion))} · ${t.seconds}s · ${esc(t.voice ? (names[t.voice] || t.voice) : "不限音色")}</span>
+        <a href="#" onclick="playTrack('${t.id}');return false" style="margin-left:8px;opacity:.7">试听</a>
+        <a href="#" onclick="delTrack('${t.id}');return false" style="margin-left:6px;opacity:.5">删除</a>
+      </div>`).join("")
+    : `<div class="note" style="opacity:.6">曲库是空的，先上传一首</div>`;
+}
+
+async function playTrack(id){
+  msg("musicMsg", "放着呢…（要停就点上面的停止播放）", true);
+  const r = await post("/api/music/play", {id, sing:false});
+  if(!r.ok) return msg("musicMsg", "失败：" + (r.error?.message ?? ""), false);
+  msg("musicMsg", `${r.data.outcome === "stopped" ? "停在" : "放完"}「${r.track.title}」${r.data.played_seconds}s`, true);
+}
+
+async function stopHere(){
+  const r = await post("/api/music/stop");
+  msg("musicMsg", r.stopped ? "停了" : "本来就没在放", true);
+}
+
+function labelOf(name){ return (moods.find(m => m.name === name) || {}).label || name; }
+
+async function playMusic(emotion){
+  $("btnPlay").disabled = true;
+  msg("demoMsg", "放着呢…", true);
+  try{
+    const r = await post("/api/music/play", Object.assign({sing:true, kind:"song"}, emotion ? {emotion} : {}));
+    if(r.ok){
+      $("musicInfo").textContent = `${r.track.title}　${r.data.outcome === "stopped" ? "已停止" : r.data.played_seconds + "s"}`;
+      msg("demoMsg", `${r.data.intro ? "它说「" + r.data.intro + "」，然后唱了" : "放了"}「${r.track.title}」`, true);
+    } else { $("musicInfo").textContent = ""; report(r); }
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ $("btnPlay").disabled = false; }
+}
+
+async function doBodyTurn(){
+  // Roughly 13s of motion. Said up front, because a robot that turns away
+  // from you and holds there for two seconds looks stuck if you were not
+  // told it was going to.
+  $("btnTurnBody").disabled = true;
+  msg("demoMsg", "转身演示，大概 13 秒：先身体转开、头还看着你，再整个转过去。", true);
+  try{
+    const r = await post("/api/demo/body-turn");
+    if(r.ok) msg("demoMsg", "转完了，已经回正。", true);
+    else report(r);
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ $("btnTurnBody").disabled = false; }
+}
+
+async function doDance(){
+  $("btnDance").disabled = true;
+  msg("demoMsg", "跳着呢…", true);
+  try{
+    const r = await post("/api/demo/dance", {seconds: 8});
+    if(r.ok){ $("musicInfo").textContent = `跳了 ${r.data.seconds}s`; msg("demoMsg", "跳完了", true); }
+    else report(r);
+  }catch(e){ msg("demoMsg", "请求失败：" + e, false); }
+  finally{ $("btnDance").disabled = false; }
+}
+
+async function stopMusic(){
+  const r = await post("/api/music/stop");
+  msg("demoMsg", r.stopped ? "停了" : "本来就没在放", true);
+}
+
+// -- the voices the robot can be ------------------------------------------
+// A voice is a recording plus what it says. The second half is the one people
+// forget, and forgetting it produces a clone that sounds nearly right — so the
+// page refuses to send one without the other rather than explaining later.
+
+async function loadVoices(){
+  const d = await (await fetch("/api/voices")).json();
+  $("voiceLen").textContent = `${d.seconds.min}–${d.seconds.max} 秒，安静环境`;
+  $("voiceCount").textContent = d.voices.length
+    ? `${d.voices.length} 个音色，正在用「${esc(nameOf(d, d.current))}」`
+    : `还没有克隆音色，正在用「${esc(nameOf(d, d.current))}」`;
+  $("voiceList").innerHTML = `<div class="note" style="padding:7px 0;border-bottom:1px solid #1a1a1a">
+      ${d.default.current ? "● " : ""}<b>${esc(d.default.name)}</b>
+      <span style="opacity:.6">　服务内置音色，不会删除已上传的音色</span>
+      ${d.default.current ? "" : `<a href="#" onclick="useVoice('${d.default.id}');return false" style="margin-left:6px;opacity:.75">恢复默认音色</a>`}
+    </div>` + d.voices.map(v => `<div class="note" style="padding:7px 0;border-bottom:1px solid #1a1a1a">
+        ${v.current ? "● " : ""}<b>${esc(v.name)}</b>
+        <span style="opacity:.6">　${v.seconds}s · 「${esc(v.said)}」</span>
+        ${v.reference_seconds ? '<span style="opacity:.75"> · 快速参考</span>' : ''}
+        <a href="#" onclick="tryVoice('${v.id}');return false" style="margin-left:8px;opacity:.75">克隆并试听</a>
+        ${v.seconds > d.fast_reference_seconds ? `<a href="#" onclick="useVoice('${v.id}',${v.reference_seconds ? 0 : d.fast_reference_seconds});return false" style="margin-left:6px;opacity:.75">${v.reference_seconds ? '恢复完整参考' : '启用快速参考'}</a>` : ''}
+        ${v.current ? "" :
+          `<a href="#" onclick="useVoice('${v.id}');return false" style="margin-left:6px;opacity:.75">设为当前音色</a>
+           <a href="#" onclick="delVoice('${v.id}');return false" style="margin-left:6px;opacity:.45">删除</a>`}
+      </div>`).join("");
+}
+function nameOf(d, id){
+  if(id === d.default.id || (id === d.current && d.default.current)) return d.default.name;
+  const found = d.voices.find(v => v.id === id);
+  return found ? found.name : (id || "默认");
+}
+
+async function uploadVoice(){
+  const file = $("voiceFile").files[0];
+  const said = $("voiceSaid").value.trim();
+  if(!file) return msg("voiceMsg", "先选一段录音", false);
+  if(!said) return msg("voiceMsg", "要填这段录音说的是什么——克隆靠它把声音和文字对齐", false);
+  $("btnVoiceUp").disabled = true;
+  msg("voiceMsg", "转码中，稍等…", true);
+  const body = new FormData();
+  body.append("file", file);
+  body.append("name", $("voiceName").value);
+  body.append("said", said);
+  try{
+    const r = await (await fetch("/api/voices", {method:"POST", body})).json();
+    if(r.ok){ msg("voiceMsg", `已入库「${r.voice.name}」${r.voice.seconds}s。点「克隆并试听」听一句`, true);
+              $("voiceFile").value = ""; $("voiceName").value = ""; $("voiceSaid").value = ""; loadVoices(); }
+    else msg("voiceMsg", "上传失败：" + r.error, false);
+  }catch(e){ msg("voiceMsg", "上传失败：" + e, false); }
+  finally{ $("btnVoiceUp").disabled = false; }
+}
+
+async function tryVoice(id){
+  msg("voiceMsg", "正在把这个音色教给合成服务，然后说一句…（第一次要几秒）", true);
+  const r = await post(`/api/voices/${id}/clone`, {});
+  if(r.ok) msg("voiceMsg", `说完了，首音 ${r.data.first_audio_ms}ms。像不像，你说了算`, true);
+  else msg("voiceMsg", "失败：" + (r.error?.message ?? r.error) + "\n" + (r.error?.remedy ?? ""), false);
+}
+
+async function useVoice(id, referenceSeconds){
+  msg("voiceMsg", "换音色中…", true);
+  const body = referenceSeconds === undefined ? {} : {reference_seconds:referenceSeconds};
+  const r = await post(`/api/voices/${id}/use`, body);
+  if(r.ok){ msg("voiceMsg", r.note, true); loadVoices(); }
+  else msg("voiceMsg", "失败：" + (r.error?.message ?? r.error), false);
+}
+
+async function delVoice(id){
+  if(!confirm("删掉这个音色？录音文件也会删。")) return;
+  const r = await (await fetch(`/api/voices/${id}`, {method:"DELETE"})).json();
+  if(r.ok) loadVoices(); else msg("voiceMsg", "删不掉：" + (r.error ?? ""), false);
+}
+
+async function uploadMusic(){
+  const file = $("mp3").files[0];
+  if(!file) return msg("musicMsg", "先选一个音频文件", false);
+  $("btnUp").disabled = true;
+  msg("musicMsg", "转码中，稍等…", true);
+  const body = new FormData();
+  body.append("file", file);
+  body.append("emotion", $("mp3mood").value);
+  body.append("kind", $("mp3kind").value);
+  body.append("title", $("mp3title").value);
+  body.append("voice", $("mp3voice").value);
+  try{
+    const r = await (await fetch("/api/music", {method:"POST", body})).json();
+    if(r.ok){ msg("musicMsg", `已入库「${r.track.title}」${r.track.seconds}s`, true);
+              $("mp3").value = ""; $("mp3title").value = ""; loadMusic(); }
+    else msg("musicMsg", "上传失败：" + r.error, false);
+  }catch(e){ msg("musicMsg", "上传失败：" + e, false); }
+  finally{ $("btnUp").disabled = false; }
+}
+
+async function delTrack(id){
+  await fetch("/api/music/" + id, {method:"DELETE"});
+  loadMusic();
+}
+
+// One demonstration at a time. The server enforces it — a new press takes
+// the stage from the old one — and this stops the press from happening at
+// all, which is the difference between "it handled it" and "it looked like
+// it was ignoring me".
+let demoBusy = "";
+
+async function pollBusy(){
+  try{
+    const r = await (await fetch("/api/demo/busy")).json();
+    if(r.busy === demoBusy) return;
+    demoBusy = r.busy;
+    const section = $("demo");
+    section.querySelectorAll("button, select, textarea").forEach(el => {
+      // The stop buttons stay live: something has to be able to end it.
+      if(el.textContent && el.textContent.indexOf("停") >= 0) return;
+      el.disabled = !!demoBusy;
+    });
+    section.style.opacity = demoBusy ? ".72" : "1";
+    if(demoBusy) msg("demoMsg", `正在${demoBusy}…`, true);
+  }catch(e){ /* the page is a viewer; a missed poll is not an error */ }
+}
+
+load(); loadDemo(); loadMusic(); loadStatus(); loadLocalServices(); loadVolume(); loadSpeed();
+setInterval(loadStatus, 5000);
+setInterval(loadLocalServices, 10000);
+setInterval(pollBusy, 500);
+</script>
+</body>
+</html>
