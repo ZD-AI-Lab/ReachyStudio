@@ -4,7 +4,7 @@
 
 **Talk to Reachy Mini in Chinese. Configure its voice, vision and gestures in one web console.**
 
-[Watch the demos](#live-demos) · [Architecture](#architecture) · [Quick start](#quick-start) · [Requirements](#requirements) · [Ethernet setup](#connecting-the-robot) · [Benchmarks](#benchmarks) · [Project page](https://zd-ai-lab.github.io/ReachyStudio/)
+[Watch the demos](#live-demos) · [Architecture](#architecture) · [Quick start](#quick-start) · [Requirements](#requirements) · [Ethernet setup](#connecting-the-robot) · [Benchmarks](#benchmarks) · [Project page](https://icon.zhiding.cn/special/ai/robot/index.html)
 
 Built by [ZD AI Lab](https://www.zhiding.cn/zd-ai-lab/) for **Reachy Mini Wireless**, ReachyStudio lets you introduce an exhibit, answer follow-up questions, describe an object held up to the camera or connect your own agent via MCP. Choose local or cloud services independently for speech recognition, conversation, vision and speech synthesis.
 

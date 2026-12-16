@@ -6,7 +6,7 @@
 
 A local-first web console for Reachy Mini Wireless with Chinese voice interaction, vision, expressive motion and MCP. Tested on NVIDIA DGX Spark.
 
-[实机视频](#实机视频) · [系统架构](#平台系统架构) · [快速开始](#快速开始) · [环境检测](#环境检测) · [有线连接](#机器人连接推荐网线) · [真机测试](docs/HARDWARE_TEST.md) · [实测性能](#实测性能) · [在线项目介绍](https://zd-ai-lab.github.io/ReachyStudio/)
+[实机视频](#实机视频) · [系统架构](#平台系统架构) · [快速开始](#快速开始) · [环境检测](#环境检测) · [有线连接](#机器人连接推荐网线) · [真机测试](docs/HARDWARE_TEST.md) · [实测性能](#实测性能) · [在线项目介绍](https://icon.zhiding.cn/special/ai/robot/index.html)
 
 ReachyStudio 由[至顶 AI 实验室](https://www.zhiding.cn/zd-ai-lab/)开发，面向 Reachy Mini Wireless。你可以让机器人讲解展品、回答追问、看一眼手里的物品，或通过 MCP 把自己的 Agent 接到机器人上。语音、对话和视觉服务可分别选择本地或云端。
 
